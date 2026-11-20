@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.attackscout/mcp",
+  "title": "AttackScout",
+  "description": "Grade A-F, SSL, DNS and email checks of a domain, seen from the Internet. Free API key.",
+  "websiteUrl": "https://attackscout.com",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@attackscout/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "ATTACKSCOUT_API_KEY",
+          "description": "Free AttackScout API key (scopes scans:write and scans:read, channel mcp). Create one at https://attackscout.com/espace/cles",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "ATTACKSCOUT_API_URL",
+          "description": "AttackScout API address, for tests only.",
+          "isRequired": false,
+          "default": "https://attackscout.com",
+          "format": "string"
+        },
+        {
+          "name": "ATTACKSCOUT_LANG",
+          "description": "Language of the answers: en or fr.",
+          "isRequired": false,
+          "default": "en",
+          "choices": ["en", "fr"],
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

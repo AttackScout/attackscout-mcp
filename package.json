@@ -1,0 +1,27 @@
+{
+  "name": "@attackscout/mcp",
+  "version": "0.1.0",
+  "description": "Serveur MCP AttackScout : note A-F, SSL, DNS et e-mail d'un domaine, vus depuis Internet (audit public, clé d'API gratuite).",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "attackscout-mcp": "bin/attackscout-mcp.js" },
+  "main": "src/index.js",
+  "files": ["bin", "src", "server.json", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["mcp", "model-context-protocol", "security", "ssl", "dns", "dmarc", "spf", "attackscout"],
+  "homepage": "https://attackscout.com",
+  "mcpName": "com.attackscout/mcp",
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.12",
+    "vitest": "4.1.12"
+  }
+}
