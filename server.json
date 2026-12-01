@@ -1,40 +1,32 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.attackscout/mcp",
+  "name": "io.github.AttackScout/mcp",
   "title": "AttackScout",
-  "description": "Grade A-F, SSL, DNS and email checks of a domain, seen from the Internet. Free API key.",
-  "websiteUrl": "https://attackscout.com",
+  "description": "Grade A-F, SSL, DNS and email checks of a domain, seen from the Internet. Public, read only.",
   "version": "0.1.0",
-  "packages": [
+  "websiteUrl": "https://attackscout.com/en",
+  "repository": {
+    "url": "https://github.com/AttackScout/attackscout-mcp",
+    "source": "github"
+  },
+  "remotes": [
     {
-      "registryType": "npm",
-      "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@attackscout/mcp",
-      "version": "0.1.0",
-      "runtimeHint": "npx",
-      "transport": { "type": "stdio" },
-      "environmentVariables": [
+      "type": "streamable-http",
+      "url": "https://attackscout.com/api/v1/mcp",
+      "headers": [
         {
-          "name": "ATTACKSCOUT_API_KEY",
-          "description": "Free AttackScout API key (scopes scans:write and scans:read, channel mcp). Create one at https://attackscout.com/espace/cles",
+          "name": "Authorization",
+          "description": "AttackScout API key with the scans:write and scans:read scopes, sent as a Bearer token.",
           "isRequired": true,
           "isSecret": true,
-          "format": "string"
-        },
-        {
-          "name": "ATTACKSCOUT_API_URL",
-          "description": "AttackScout API address, for tests only.",
-          "isRequired": false,
-          "default": "https://attackscout.com",
-          "format": "string"
-        },
-        {
-          "name": "ATTACKSCOUT_LANG",
-          "description": "Language of the answers: en or fr.",
-          "isRequired": false,
-          "default": "en",
-          "choices": ["en", "fr"],
-          "format": "string"
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Free API key (as_live_...), created in the AttackScout customer area, page API keys.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
         }
       ]
     }
