@@ -1,6 +1,6 @@
 {
   "name": "@attackscout/mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Serveur MCP AttackScout : note A-F, SSL, DNS et e-mail d'un domaine, vus depuis Internet (audit public, clé d'API gratuite).",
   "license": "MIT",
   "type": "module",

@@ -3,7 +3,7 @@
   "name": "io.github.AttackScout/mcp",
   "title": "AttackScout",
   "description": "Grade A-F, SSL, DNS and email checks of a domain, seen from the Internet. Public, read only.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "websiteUrl": "https://attackscout.com/en",
   "repository": {
     "url": "https://github.com/AttackScout/attackscout-mcp",
