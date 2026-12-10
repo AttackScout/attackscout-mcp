@@ -1,5 +1,9 @@
 # AttackScout MCP server
 
+[![Domain grade by AttackScout](https://attackscout.com/api/v1/grade/attackscout.com.svg)](https://attackscout.com/d/attackscout.com?src=badge&utm_source=github-readme&utm_medium=readme&utm_campaign=attackscout-mcp)
+
+**See also:** [Pathly](https://pathlyhq.com/?utm_source=github-readme&utm_medium=readme&utm_campaign=attackscout-mcp), checkout and user-journey monitoring for online shops.
+
 A Model Context Protocol server exposing the AttackScout public audit as tools: grade A to F, SSL/TLS, DNS and registration, email authentication (SPF, DKIM, DMARC) and upcoming deadlines.
 
 Part of [AttackScout](https://attackscout.com/en?utm_source=github&utm_medium=repo&utm_campaign=attackscout-mcp): what an attacker can see of your site from the Internet, explained simply, with the fix.
