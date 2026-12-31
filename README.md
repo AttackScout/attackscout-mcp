@@ -10,7 +10,7 @@ There are two ways to use it. Both need the same free API key.
 |---|---|---|
 | Install | Nothing, one URL | Node.js 20 or later |
 | Best for | A quick grade and the list of failed checks | The full detail: what to fix by theme, deadlines, DNS records to paste when possible |
-| Tools | 3 (names and answers in French) | 4 (English or French) |
+| Tools | 1 (name and answers in French) | 4 (English or French) |
 
 ## 1. Get a free API key
 
@@ -63,10 +63,8 @@ claude mcp add --scope user --transport http attackscout https://attackscout.com
 | Tool | Argument | What it returns |
 |---|---|---|
 | `audit_domaine` | `domain` | Grade A to F, codes and severity of the failed checks, number of deadlines, result `id` |
-| `lire_resultat` | `id` | The same result again, without using the audit quota |
-| `lister_echeances` | `id` | Dated deadlines: certificates, domain, end of support |
 
-> **Known problem (31 December 2026):** on the remote server, `lire_resultat` and `lister_echeances` currently answer with an empty error. `audit_domaine` works. Until this is fixed, use the local server for deadlines.
+The server also lists `lire_resultat` and `lister_echeances`. They do not work today (31 December 2026): they answer with an empty error. A fix is on its way. For the details of a finding and for deadlines, use the local server.
 
 ## 2b. Local server
 
