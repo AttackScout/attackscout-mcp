@@ -1,6 +1,8 @@
 # AttackScout MCP server
 
 [![AttackScout MCP server on Glama](https://glama.ai/mcp/servers/AttackScout/attackscout-mcp/badges/score.svg)](https://glama.ai/mcp/servers/AttackScout/attackscout-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-attackscout-attackscout-mcp-1f0b1f87/badge.svg)](https://www.tensorblock.co/mcp/servers/github-attackscout-attackscout-mcp-1f0b1f87)
+
 
 Ask your AI assistant what a stranger on the Internet can see of a domain: a grade from A to F, SSL/TLS, DNS and registration, email authentication (SPF, DKIM, DMARC) and dated deadlines. Read only: it looks at what is already public and changes nothing.
 
