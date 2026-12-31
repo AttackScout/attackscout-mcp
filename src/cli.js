@@ -7,19 +7,19 @@ import { LANGS } from "./textes.js";
 
 export const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 
-export const AIDE = `attackscout-mcp ${VERSION} : serveur MCP AttackScout (note A-F, SSL, DNS, e-mail d'un domaine)
+export const AIDE = `attackscout-mcp ${VERSION}: AttackScout MCP server (grade A-F, SSL, DNS and email checks of a domain)
 
-Usage : attackscout-mcp [--http [--port 3333] [--host 127.0.0.1]] [--lang en|fr]
+Usage: attackscout-mcp [--http [--port 3333] [--host 127.0.0.1]] [--lang en|fr]
 
-  (sans option)  transport stdio (Cursor, VS Code, desktop MCP clients...)
-  --http         transport HTTP Streamable sur /mcp, lié à 127.0.0.1 par défaut
-  --port N       port HTTP (défaut 3333)
-  --host H       adresse d'écoute, explicite pour autre chose que 127.0.0.1
-  --lang L       langue des réponses : en (défaut) ou fr (ou ATTACKSCOUT_LANG)
+  (no option)    stdio transport (Cursor, VS Code, desktop MCP clients...)
+  --http         Streamable HTTP transport on /mcp, bound to 127.0.0.1 by default
+  --port N       HTTP port (default 3333)
+  --host H       listening address, 127.0.0.1 unless you say otherwise
+  --lang L       language of the answers: en (default) or fr (or ATTACKSCOUT_LANG)
 
-Variables d'environnement :
-  ATTACKSCOUT_API_KEY   clé d'API gratuite (https://attackscout.com/espace/cles), jamais en argument
-  ATTACKSCOUT_API_URL   adresse de l'API (défaut ${DEFAULT_API_URL})
+Environment variables:
+  ATTACKSCOUT_API_KEY   free API key (https://attackscout.com/espace/cles), never an argument
+  ATTACKSCOUT_API_URL   API address (default ${DEFAULT_API_URL})
 `;
 
 /** Lit les arguments. Retour : { options } ou { error }. */
@@ -32,16 +32,16 @@ export function lireArguments(argv) {
     else if (arg === "--version" || arg === "-v") options.version = true;
     else if (arg === "--port" || arg === "--host" || arg === "--lang") {
       const valeur = argv[++i];
-      if (valeur === undefined || valeur.startsWith("--")) return { error: `${arg} demande une valeur` };
+      if (valeur === undefined || valeur.startsWith("--")) return { error: `${arg} needs a value` };
       if (arg === "--host") options.host = valeur;
       else if (arg === "--lang") {
-        if (!LANGS.includes(valeur)) return { error: `--lang : ${LANGS.join(" ou ")}` };
+        if (!LANGS.includes(valeur)) return { error: `--lang: ${LANGS.join(" or ")}` };
         options.lang = valeur;
       } else {
-        if (!/^\d{1,5}$/.test(valeur) || Number(valeur) > 65535) return { error: "--port : entier de 0 à 65535" };
+        if (!/^\d{1,5}$/.test(valeur) || Number(valeur) > 65535) return { error: "--port: integer from 0 to 65535" };
         options.port = Number(valeur);
       }
-    } else return { error: `option inconnue : ${arg}` };
+    } else return { error: `unknown option: ${arg}` };
   }
   return { options };
 }
@@ -79,14 +79,14 @@ export async function main({ argv, env, stdin = process.stdin, stdout = process.
   try {
     if (options.http) {
       const http = await demarrerHttp({ creer, host: options.host, port: options.port });
-      stderr.write(`attackscout-mcp ${VERSION} : HTTP sur http://${http.host.includes(":") ? `[${http.host}]` : http.host}:${http.port}/mcp\n`);
+      stderr.write(`attackscout-mcp ${VERSION}: HTTP on http://${http.host.includes(":") ? `[${http.host}]` : http.host}:${http.port}/mcp\n`);
       return { code: 0, close: http.close };
     }
     const serveur = creer();
     await serveur.connect(new StdioServerTransport(stdin, stdout));
     return { code: 0, close: () => serveur.close() };
   } catch (e) {
-    stderr.write(`attackscout-mcp : démarrage impossible (${e.code ?? e.name})\n`);
+    stderr.write(`attackscout-mcp: could not start (${e.code ?? e.name})\n`);
     return { code: 1 };
   }
 }

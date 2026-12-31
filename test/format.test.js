@@ -25,7 +25,7 @@ describe("rendreResultat", () => {
     expect(structured.issues.find((i) => i.id === "A40").severity).toBeNull();
   });
 
-  it("check_ssl : seulement la famille tls", () => {
+  it("check_ssl : la famille web de l'API (certificat, TLS, HTTPS)", () => {
     const { text, structured } = rendreResultat({ theme: "ssl", scan: SCAN, lang: "en" });
     expect(structured.issues.map((i) => i.id)).toEqual(["A20"]);
     expect(structured.counts).toEqual({ passed: 1, toFix: 1, unverifiable: 1 });
@@ -36,7 +36,7 @@ describe("rendreResultat", () => {
     expect(text).not.toContain("DMARC");
   });
 
-  it("check_dns : familles dns et domain, avec correctifs prêts à coller", () => {
+  it("check_dns : famille domain, avec correctifs prêts à coller", () => {
     const { text, structured } = rendreResultat({ theme: "dns", scan: SCAN, lang: "en" });
     expect(structured.issues.map((i) => i.id)).toEqual(["A30"]);
     expect(structured.deadlines.map((d) => d.control)).toEqual(["A31"]);
@@ -59,7 +59,8 @@ describe("rendreResultat", () => {
     const { text, structured } = rendreResultat({ theme: "domain", scan: { ...SCAN_MINIMAL, cached: true }, lang: "en" });
     expect(structured).toMatchObject({ grade: null, partial: true, coverage: null, cached: true, issues: [], deadlines: [], fixesToA: [] });
     expect(text).toContain("partial");
-    expect(text).toContain("Nothing to fix in this area.");
+    expect(text).toContain("No check of this area");
+    expect(text).not.toContain("Nothing to fix");
     expect(text).toContain("Served from the 24 h cache.");
     expect(text).not.toContain("How to reach an A");
   });
@@ -69,7 +70,8 @@ describe("rendreResultat", () => {
     const { text } = rendreResultat({ theme: "ssl", scan, lang: "fr" });
     expect(text).toContain("à partir du 2026-11-20");
     expect(text).toContain("Note (vue d'ensemble du domaine) : partielle");
-    expect(text).toContain("Rien à corriger");
+    expect(text).toContain("Aucun contrôle de ce thème");
+    expect(text).not.toContain("Rien à corriger");
   });
 
   it("cache : les deux langues, avec et sans date", () => {
