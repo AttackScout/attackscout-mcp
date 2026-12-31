@@ -1,5 +1,7 @@
 # AttackScout MCP server
 
+[![AttackScout MCP server on Glama](https://glama.ai/mcp/servers/AttackScout/attackscout-mcp/badges/score.svg)](https://glama.ai/mcp/servers/AttackScout/attackscout-mcp)
+
 Ask your AI assistant what a stranger on the Internet can see of a domain: a grade from A to F, SSL/TLS, DNS and registration, email authentication (SPF, DKIM, DMARC) and dated deadlines. Read only: it looks at what is already public and changes nothing.
 
 There are two ways to use it. Both need the same free API key.
@@ -118,6 +120,10 @@ With a free account: 60 requests per hour and 5 audit requests per day per key, 
 - **Sent:** the domain name you ask about and your API key, to `https://attackscout.com`. The local server sends nothing else, has no telemetry and writes no file.
 - **Kept by AttackScout:** the audit result for 30 days, and for your key its last use and the number of requests and audits per day. The key itself is stored only as a hash. See the [privacy policy](https://attackscout.com/en/privacy).
 - **Seen by the audited domain:** ordinary public requests from our probe, which identifies itself as `AttackScout-Probe`.
+
+## On Glama
+
+The [Glama listing](https://glama.ai/mcp/servers/AttackScout/attackscout-mcp) lets you browse the tools and see the quality score before you install anything.
 
 ## Development
 
