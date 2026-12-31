@@ -3,8 +3,8 @@ import { TEXTES, lienTarifs } from "./textes.js";
 /** Familles de contrôles de chaque outil (champ family des constats). null : toutes. */
 export const THEMES = {
   domain: null,
-  ssl: ["tls"],
-  dns: ["dns", "domain"],
+  ssl: ["web"],
+  dns: ["domain"],
   email: ["email"],
 };
 
@@ -60,7 +60,8 @@ export function rendreResultat({ theme, scan, lang }) {
   lignes.push(t.counts(reussis, aCorriger.length, nonVerifiables));
   if (scan.cached) lignes.push(t.cached(scan.nextAuditAt ? scan.nextAuditAt.slice(0, 10) : ""));
   lignes.push("", `## ${t.toFix}`, "");
-  if (aCorriger.length === 0) lignes.push(t.nothingToFix);
+  if (retenus.length === 0) lignes.push(t.noCheck);
+  else if (aCorriger.length === 0) lignes.push(t.nothingToFix);
   for (const f of aCorriger) {
     const details = texteDetails(f.details);
     lignes.push(`- **${f.id}** [${f.severity ?? "info"}] \`${f.code}\`${details ? ` (${details})` : ""}`);

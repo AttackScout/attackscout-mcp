@@ -9,6 +9,24 @@ Every release has its own section: the CI refuses a version tag without one
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
+### Fixed
+
+- `check_ssl` looked for a family of checks that the API does not use and always answered "Nothing to fix". It now reports the certificate, TLS, HTTPS and basic security header checks.
+- A theme without any check in the result now says that nothing can be concluded, instead of "Nothing to fix".
+- README: the remote server comes first, the local server starts from GitHub (`npx -y github:AttackScout/attackscout-mcp`). The `@attackscout/mcp` package it named was never published on npm.
+- README and quota message: the real quotas of a free key (5 audit requests per day per key, 10 per account, 60 requests per hour).
+
+### Changed
+
+- Command-line help and start-up messages in English.
+- `llms-install.md` added, for assistants that install the server themselves.
+
+### Security
+
+- Dependency lock file updated: cross-spawn 7.1.2 and hono 4.13.28.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added
@@ -19,5 +37,6 @@ Every release has its own section: the CI refuses a version tag without one
 - MCP registry entry (`server.json`) describing the remote server (`https://attackscout.com/api/v1/mcp`), and a manual workflow that publishes it to the registry with OIDC, without any secret.
 - Node.js 20 or later.
 
-[Unreleased]: https://github.com/AttackScout/attackscout-mcp/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/AttackScout/attackscout-mcp/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/AttackScout/attackscout-mcp/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/AttackScout/attackscout-mcp/releases/tag/v1.0.0

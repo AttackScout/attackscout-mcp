@@ -34,12 +34,12 @@ describe("lireArguments", () => {
     expect(lireArguments(["--help", "--version"]).options).toMatchObject({ help: true, version: true });
   });
   it.each([
-    [["--port"], "demande une valeur"],
-    [["--host", "--http"], "demande une valeur"],
+    [["--port"], "needs a value"],
+    [["--host", "--http"], "needs a value"],
     [["--port", "abc"], "--port"],
     [["--port", "70000"], "--port"],
     [["--lang", "de"], "--lang"],
-    [["--cle", "x"], "option inconnue"],
+    [["--cle", "x"], "unknown option"],
   ])("refuse %j", (argv, extrait) => {
     expect(lireArguments(argv).error).toContain(extrait);
   });
@@ -55,11 +55,11 @@ describe("main", () => {
     expect(await main({ argv: ["--version"], env: {}, stdout: out, stderr: err })).toEqual({ code: 0 });
     expect(out.texte).toBe(`${VERSION}\n`);
     expect(await main({ argv: ["--bof"], env: {}, stdout: out, stderr: err })).toEqual({ code: 2 });
-    expect(err.texte).toContain("option inconnue : --bof");
+    expect(err.texte).toContain("unknown option: --bof");
   });
 
   it("l'aide n'accepte la clé qu'en variable d'environnement", () => {
-    expect(AIDE).toContain("jamais en argument");
+    expect(AIDE).toContain("never an argument");
     expect(paquet.VERSION).toBe(VERSION);
     expect(typeof paquet.creerServeur).toBe("function");
     expect(paquet.normaliserDomaine("a.fr")).toEqual({ domain: "a.fr" });
@@ -96,7 +96,7 @@ describe("main", () => {
     const r = await main({ argv: ["--http", "--port", "0"], env: {}, stderr: err });
     nettoyage.push(r.close);
     expect(r.code).toBe(0);
-    expect(err.texte).toMatch(/HTTP sur http:\/\/127\.0\.0\.1:\d+\/mcp/);
+    expect(err.texte).toMatch(/HTTP on http:\/\/127\.0\.0\.1:\d+\/mcp/);
   });
 
   it("HTTP sur une adresse IPv6 : l'URL annoncée est entre crochets", async () => {
@@ -114,7 +114,7 @@ describe("main", () => {
     const err = flux();
     const r = await main({ argv: ["--http", "--port", String(occupe.address().port)], env: { ATTACKSCOUT_API_KEY: CLE }, stderr: err });
     expect(r).toEqual({ code: 1 });
-    expect(err.texte).toContain("démarrage impossible (EADDRINUSE)");
+    expect(err.texte).toContain("could not start (EADDRINUSE)");
     expect(err.texte).not.toContain(CLE);
   });
 
@@ -194,6 +194,6 @@ describe("processus réel", () => {
     enfant.stderr.on("data", (d) => (stderr += d));
     const code = await new Promise((ok) => enfant.on("close", ok));
     expect(code).toBe(2);
-    expect(stderr).toContain("option inconnue");
+    expect(stderr).toContain("unknown option");
   });
 });
